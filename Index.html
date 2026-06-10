@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aprendizagem TEA</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#63c4e6;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* Cabeçalho */
+.topo{
+    text-align:center;
+    padding:20px 10px;
+}
+
+.topo h1{
+    color:#f6b15f;
+    font-size:clamp(2rem,7vw,5rem);
+    font-weight:bold;
+}
+
+.topo h2{
+    color:#f4c94e;
+    font-size:clamp(1.2rem,4vw,2.5rem);
+    margin-top:5px;
+}
+
+.topo .tea{
+    color:#f6b15f;
+    font-size:clamp(2rem,6vw,4rem);
+    margin-top:10px;
+}
+
+/* Área dos botões */
+.grade{
+    width:90%;
+    margin:40px auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:50px;
+}
+
+.botao{
+    background:#d9d0c2;
+    border:none;
+    border-radius:30px;
+    padding:30px 15px;
+    font-size:clamp(1.5rem,4vw,3rem);
+    font-weight:bold;
+    color:#555;
+    cursor:pointer;
+    transition:.3s;
+    box-shadow:0 4px 10px rgba(0,0,0,.2);
+}
+
+.botao:hover{
+    transform:scale(1.05);
+    background:#ece4d8;
+}
+
+.relogio-box{
+    text-align:center;
+}
+
+#relogio{
+    font-size:2rem;
+    font-weight:bold;
+    color:#333;
+    margin-top:15px;
+}
+
+/* Rodapé */
+footer{
+    text-align:center;
+    padding:20px;
+    color:#333;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topo">
+    <h1>Aprendizagem</h1>
+    <h2>EDUCAÇÃO E COMUNICAÇÃO</h2>
+    <div class="tea">TEA</div>
+</div>
+
+<div class="grade">
+
+    <button class="botao"
+    onclick="abrir('https://www.escolagames.com.br/')">
+        Alfabeto
+    </button>
+
+    <button class="botao"
+    onclick="abrir('https://www.escolagames.com.br/jogos/')">
+        Jogos
+    </button>
+
+    <button class="botao"
+    onclick="abrir('https://www.youtube.com/results?search_query=autismo+infantil+m%C3%BAsicas+educativas')">
+        Playlist
+    </button>
+
+    <button class="botao"
+    onclick="abrir('https://www.escolagames.com.br/jogos/matematica/')">
+        Números
+    </button>
+
+    <button class="botao"
+    onclick="abrir('https://www.turmadamonica.com.br/')">
+        Educação
+    </button>
+
+    <div class="relogio-box">
+        <button class="botao">
+            Relógio
+        </button>
+        <div id="relogio">00:00:00</div>
+    </div>
+
+</div>
+
+<footer>
+Aprendizagem e Comunicação para Crianças com TEA
+</footer>
+
+<script>
+function abrir(url){
+    window.open(url, "_blank");
+}
+
+function atualizarRelogio(){
+    const agora = new Date();
+
+    let h = String(agora.getHours()).padStart(2,'0');
+    let m = String(agora.getMinutes()).padStart(2,'0');
+    let s = String(agora.getSeconds()).padStart(2,'0');
+
+    document.getElementById("relogio").innerHTML =
+    `${h}:${m}:${s}`;
+}
+
+setInterval(atualizarRelogio,1000);
+atualizarRelogio();
+</script>
+
+</body>
+</html>
